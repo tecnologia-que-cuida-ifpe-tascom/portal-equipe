@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal da Equipe — Tecnologia que Cuida | IFPE Igarassu + TASCOM + FACEPE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            saude: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    pre, code { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 180ms ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .code-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
+    .code-scroll::-webkit-scrollbar-thumb { background: #475569; border-radius: 9999px; }
+    .code-scroll::-webkit-scrollbar-track { background: #1e293b; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Toast global de cópia -->
+  <div id="copy-toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg border border-slate-700">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="copy-toast-text">Copiado para a área de transferência!</span>
+  </div>
+
+  <!-- Header institucional -->
+  <header class="bg-gradient-to-r from-saude-900 via-saude-800 to-slate-900 text-white border-b border-saude-700/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-saude-500/20 border border-saude-200/30 flex items-center justify-center shrink-0">
+            <i data-lucide="activity" class="w-6 h-6 text-saude-200"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-saude-200">Organização GitHub • tecnologia-que-cuida-ifpe-tascom</span>
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 px-2 py-0.5 rounded-full">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                Banco Sintético v2.0 • LGPD Safe
+              </span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5">
+              Tecnologia que Cuida — Laboratório Vivo
+            </h1>
+            <p class="text-xs sm:text-sm text-saude-100/80 mt-0.5">
+              IFPE Campus Igarassu + TASCOM + FACEPE (Edital Compet Superior nº 14/2026) • Portal Único de Onboarding dos 10 Bolsistas
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 font-medium">3 Repositórios Segregados</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 font-medium">8 Indicadores MVP + C4</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 font-medium">10 Bolsistas</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra de navegação das 5 abas -->
+    <nav class="bg-slate-900/60 backdrop-blur border-t border-white/10 sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex overflow-x-auto gap-1 py-2 no-scrollbar" role="tablist" aria-label="Seções do Portal">
+          <button data-tab="visao-geral" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition bg-saude-600 text-white shadow-sm">
+            <i data-lucide="network" class="w-4 h-4"></i>
+            <span>1. Visão Geral &amp; GitHub</span>
+          </button>
+          <button data-tab="banco-sintetico" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition text-slate-300 hover:text-white hover:bg-white/10">
+            <i data-lucide="database" class="w-4 h-4"></i>
+            <span>2. Banco Sintético</span>
+          </button>
+          <button data-tab="schema-tascom" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition text-slate-300 hover:text-white hover:bg-white/10">
+            <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+            <span>3. Schema &amp; Armadilhas TASCOM</span>
+          </button>
+          <button data-tab="simulador" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition text-slate-300 hover:text-white hover:bg-white/10">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+            <span>4. Simulador Banco → API → Tela</span>
+          </button>
+          <button data-tab="guia-funcao" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition text-slate-300 hover:text-white hover:bg-white/10">
+            <i data-lucide="users" class="w-4 h-4"></i>
+            <span>5. Guia por Função</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+
+    <!-- ===================================================================== -->
+    <!-- ABA 1: VISÃO GERAL & MAPA DA ORGANIZAÇÃO GITHUB                       -->
+    <!-- ===================================================================== -->
+    <section id="tab-visao-geral" class="tab-panel active space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-saude-700">Arquitetura da Organização</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Mapa dos 3 Repositórios Segregados</h2>
+          <p class="text-sm text-slate-600 mt-1 max-w-3xl">
+            Clique em qualquer repositório abaixo para inspecionar permissões de escrita, bolsistas responsáveis, estrutura interna e comando de clonagem.
+          </p>
+        </div>
+        <div class="inline-flex items-center gap-2 text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 px-3 py-2 rounded-xl">
+          <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600 shrink-0"></i>
+          <span>Proibição absoluta de dados reais do SUS em qualquer commit, PR ou print (LGPD).</span>
+        </div>
+      </div>
+
+      <!-- Diagrama interativo dos 3 repositórios -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Repo 1 -->
+        <button type="button" onclick="selectRepo('dados')" id="repo-card-dados"
+          class="repo-card text-left bg-white rounded-2xl p-5 border-2 border-saude-600 shadow-sm hover:shadow-md transition relative">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-saude-50 text-saude-800 border border-saude-200">
+              <i data-lucide="database" class="w-3.5 h-3.5"></i> Repositório 1
+            </span>
+            <span class="text-[11px] font-mono text-slate-500">PostgreSQL 16 + Python</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900 mt-3 font-mono">tc-dados-indicadores</h3>
+          <p class="text-sm text-slate-600 mt-1">Banco sintético v2.0 (<code class="text-xs bg-slate-100 px-1 rounded">vm_esus_diabetes_v2</code>), gabarito SQL dos 8 indicadores e regras do score IND-08.</p>
+          <div class="mt-4 pt-3 border-t border-slate-100 space-y-1.5 text-xs">
+            <div class="flex items-center gap-1.5 text-emerald-700 font-semibold">
+              <i data-lucide="pen-line" class="w-3.5 h-3.5"></i>
+              <span>Escrita: José Jamerson, Polyana Giselle</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-slate-500">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span>Leitura: Todos os 10 bolsistas</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Repo 2 -->
+        <button type="button" onclick="selectRepo('mvp')" id="repo-card-mvp"
+          class="repo-card text-left bg-white rounded-2xl p-5 border-2 border-slate-200 shadow-sm hover:shadow-md hover:border-saude-300 transition relative">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200">
+              <i data-lucide="code-2" class="w-3.5 h-3.5"></i> Repositório 2 (Monorepo)
+            </span>
+            <span class="text-[11px] font-mono text-slate-500">NestJS + React + Shared</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900 mt-3 font-mono">tc-mvp-painel</h3>
+          <p class="text-sm text-slate-600 mt-1">Aplicação MVP em <code class="text-xs bg-slate-100 px-1 rounded">npm workspaces</code>: Back-end Hexagonal, Front-end React/Tailwind e contratos <code class="text-xs bg-slate-100 px-1 rounded">@tc-ifpe/shared</code>.</p>
+          <div class="mt-4 pt-3 border-t border-slate-100 space-y-1.5 text-xs">
+            <div class="flex items-center gap-1.5 text-emerald-700 font-semibold">
+              <i data-lucide="pen-line" class="w-3.5 h-3.5"></i>
+              <span>Escrita: Guilherme, Thomaz, Jefferson, Samara, Paulo, Ryon</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-slate-500">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+              <span>CODEOWNERS cruzado em /shared</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Repo 3 -->
+        <button type="button" onclick="selectRepo('docs')" id="repo-card-docs"
+          class="repo-card text-left bg-white rounded-2xl p-5 border-2 border-slate-200 shadow-sm hover:shadow-md hover:border-saude-300 transition relative">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Repositório 3
+            </span>
+            <span class="text-[11px] font-mono text-slate-500">Docs + QA + Processos</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900 mt-3 font-mono">tc-docs-governanca</h3>
+          <p class="text-sm text-slate-600 mt-1">EAP PT0–PT4, Matriz RACI, Dicionário dos 8 Indicadores, Protocolo SUS (2 ciclos) e Valor Econômico AS-IS/TO-BE.</p>
+          <div class="mt-4 pt-3 border-t border-slate-100 space-y-1.5 text-xs">
+            <div class="flex items-center gap-1.5 text-emerald-700 font-semibold">
+              <i data-lucide="pen-line" class="w-3.5 h-3.5"></i>
+              <span>Escrita: Emerson, Weydson, Samara, Polyana</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-slate-500">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span>Leitura: Todos os 10 bolsistas</span>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Painel dinâmico do repositório selecionado -->
+      <div id="repo-detail-panel" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm"></div>
+
+      <!-- Fluxo Integrado Trello -> Git -> PR -> Develop -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-saude-700">Fluxo Operacional sem Conflitos</span>
+            <h3 class="text-xl font-extrabold text-slate-900 mt-0.5">Trello → Branch → PR → Revisão de Pares → Merge na <code class="text-saude-700">develop</code></h3>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 self-start">
+            Push direto em <code>main</code> e <code>develop</code> bloqueado
+          </span>
+        </div>
+
+        <!-- Steps visuais -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+            <div class="w-7 h-7 rounded-lg bg-saude-600 text-white text-xs font-bold flex items-center justify-center">1</div>
+            <h4 class="font-bold text-sm text-slate-900 mt-2.5">Card no Trello</h4>
+            <p class="text-xs text-slate-600 mt-1">Puxe um card da Sprint para <strong>Em Andamento</strong> e anote o ID (ex.: <code class="bg-white px-1 rounded border">S1-14</code>).</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+            <div class="w-7 h-7 rounded-lg bg-saude-600 text-white text-xs font-bold flex items-center justify-center">2</div>
+            <h4 class="font-bold text-sm text-slate-900 mt-2.5">Branch da <code>develop</code></h4>
+            <p class="text-xs text-slate-600 mt-1">Atualize <code>develop</code> e crie branch <code class="bg-white px-1 rounded border">feat/S1-14-...</code>.</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+            <div class="w-7 h-7 rounded-lg bg-saude-600 text-white text-xs font-bold flex items-center justify-center">3</div>
+            <h4 class="font-bold text-sm text-slate-900 mt-2.5">Commits Semânticos</h4>
+            <p class="text-xs text-slate-600 mt-1">Rode testes locais e use Conventional Commits (<code class="bg-white px-1 rounded border">feat(backend): ...</code>).</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+            <div class="w-7 h-7 rounded-lg bg-saude-600 text-white text-xs font-bold flex items-center justify-center">4</div>
+            <h4 class="font-bold text-sm text-slate-900 mt-2.5">Pull Request + Evidência</h4>
+            <p class="text-xs text-slate-600 mt-1">Abra PR para <code>develop</code> com link do Trello, print/JSON sintético e checklist LGPD.</p>
+          </div>
+          <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-4">
+            <div class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">5</div>
+            <h4 class="font-bold text-sm text-emerald-950 mt-2.5">Revisão &amp; Merge</h4>
+            <p class="text-xs text-emerald-900/80 mt-1">Aprovação de par (CODEOWNERS) → <strong>Squash &amp; Merge</strong> na <code>develop</code> → QA (Weydson).</p>
+          </div>
+        </div>
+
+        <!-- Gerador interativo de comandos Git -->
+        <div class="rounded-xl bg-slate-900 text-slate-100 p-5 border border-slate-800 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <i data-lucide="terminal" class="w-4 h-4 text-saude-400"></i>
+              <h4 class="font-bold text-sm">Gerador de Comandos Git da Sprint (1 clique para copiar)</h4>
+            </div>
+            <button type="button" onclick="copyElementText('git-flow-cmd')" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-saude-600 hover:bg-saude-500 text-white px-3 py-1.5 rounded-lg transition self-start sm:self-auto">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar Comandos
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+            <label class="block">
+              <span class="text-slate-400 block mb-1">Tipo</span>
+              <select id="git-type" onchange="updateGitGenerator()" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+                <option value="feat">feat (nova entrega)</option>
+                <option value="fix">fix (correção)</option>
+                <option value="docs">docs (documentação)</option>
+                <option value="test">test (testes / QA)</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="text-slate-400 block mb-1">Card Trello</span>
+              <input id="git-card" type="text" value="S1-14" oninput="updateGitGenerator()" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-2 text-white font-mono" />
+            </label>
+            <label class="block">
+              <span class="text-slate-400 block mb-1">Escopo</span>
+              <select id="git-scope" onchange="updateGitGenerator()" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+                <option value="backend">backend</option>
+                <option value="frontend">frontend</option>
+                <option value="shared">shared</option>
+                <option value="dados">dados</option>
+                <option value="qa">qa</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="text-slate-400 block mb-1">Descrição curta (slug)</span>
+              <input id="git-slug" type="text" value="parser-pa-cmhg" oninput="updateGitGenerator()" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-2 text-white font-mono" />
+            </label>
+          </div>
+          <pre id="git-flow-cmd" class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 text-xs text-emerald-300 overflow-x-auto code-scroll leading-relaxed"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ABA 2: ACESSO AO BANCO SINTÉTICO (GUIA RÁPIDO)                        -->
+    <!-- ===================================================================== -->
+    <section id="tab-banco-sintetico" class="tab-panel space-y-6">
+      <!-- Card de status principal -->
+      <div class="bg-gradient-to-br from-emerald-900 via-teal-900 to-saude-900 text-white rounded-2xl p-6 shadow-md border border-emerald-700/50">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2 bg-emerald-400/20 text-emerald-200 border border-emerald-400/30 text-xs font-bold px-3 py-1 rounded-full">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Banco Sintético v2.0 - Homologado &amp; LGPD Safe
+            </div>
+            <h2 class="text-2xl font-extrabold tracking-tight">PostgreSQL 16 Docker Pronto para Desenvolvimento</h2>
+            <p class="text-sm text-emerald-100/85 max-w-2xl">
+              Carga determinística (<code class="bg-black/25 px-1.5 py-0.5 rounded">SEED = 20260414</code>) idêntica na máquina de todos os 10 bolsistas. Role <code class="bg-black/25 px-1.5 py-0.5 rounded">tc_readonly</code> com permissão estrita de <code class="bg-black/25 px-1.5 py-0.5 rounded">SELECT</code>.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center shrink-0">
+            <div class="bg-white/10 rounded-xl px-3 py-2.5 border border-white/10">
+              <div class="text-xl font-extrabold">300</div>
+              <div class="text-[11px] text-emerald-100">Pacientes Únicos</div>
+            </div>
+            <div class="bg-white/10 rounded-xl px-3 py-2.5 border border-white/10">
+              <div class="text-xl font-extrabold">900</div>
+              <div class="text-[11px] text-emerald-100">Atendimentos</div>
+            </div>
+            <div class="bg-white/10 rounded-xl px-3 py-2.5 border border-white/10">
+              <div class="text-xl font-extrabold">285</div>
+              <div class="text-[11px] text-emerald-100">Coorte Ativa (95%)</div>
+            </div>
+            <div class="bg-white/10 rounded-xl px-3 py-2.5 border border-white/10">
+              <div class="text-xl font-extrabold">3</div>
+              <div class="text-[11px] text-emerald-100">Equipes ESF</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blocos copiáveis -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Passo 1: Docker Compose -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-saude-100 text-saude-800 text-xs font-extrabold flex items-center justify-center">1</span>
+              <h3 class="font-bold text-slate-900">Subir o Banco via Docker</h3>
+            </div>
+            <button type="button" onclick="copyText('docker compose up -d')" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-saude-600 hover:bg-saude-700 text-white px-3 py-1.5 rounded-lg transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar
+            </button>
+          </div>
+          <p class="text-xs text-slate-600">Execute dentro do repositório <code class="bg-slate-100 px-1 rounded">tc-dados-indicadores</code>. O container executa <code class="bg-slate-100 px-1 rounded">01_schema.sql</code> e <code class="bg-slate-100 px-1 rounded">02_seed_data.sql</code> automaticamente:</p>
+          <pre class="bg-slate-900 text-emerald-300 text-xs rounded-xl p-4 overflow-x-auto code-scroll">git clone https://github.com/tecnologia-que-cuida-ifpe-tascom/tc-dados-indicadores.git
+cd tc-dados-indicadores
+docker compose up -d</pre>
+          <div class="flex justify-end">
+            <button type="button" onclick="copyText('git clone https://github.com/tecnologia-que-cuida-ifpe-tascom/tc-dados-indicadores.git\ncd tc-dados-indicadores\ndocker compose up -d')" class="text-xs font-semibold text-saude-700 hover:text-saude-900 inline-flex items-center gap-1">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar bloco completo (clone + up)
+            </button>
+          </div>
+        </div>
+
+        <!-- Passo 2: Connection String -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-saude-100 text-saude-800 text-xs font-extrabold flex items-center justify-center">2</span>
+              <h3 class="font-bold text-slate-900">String de Conexão PostgreSQL (Somente Leitura)</h3>
+            </div>
+            <button type="button" onclick="copyText('postgresql://tc_readonly:tc_senha_2026@localhost:5432/tc_diabetes_sintetico')" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-saude-600 hover:bg-saude-700 text-white px-3 py-1.5 rounded-lg transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar
+            </button>
+          </div>
+          <p class="text-xs text-slate-600">Use no DBeaver, pgAdmin, DataGrip ou na API NestJS. Qualquer tentativa de <code class="bg-slate-100 px-1 rounded">INSERT/UPDATE/DELETE</code> será bloqueada pelo banco.</p>
+          <pre class="bg-slate-900 text-sky-300 text-xs rounded-xl p-4 overflow-x-auto code-scroll">postgresql://tc_readonly:tc_senha_2026@localhost:5432/tc_diabetes_sintetico</pre>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] pt-1">
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-2"><span class="text-slate-400 block">Host / Porta</span><strong class="font-mono">localhost:5432</strong></div>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-2"><span class="text-slate-400 block">Banco</span><strong class="font-mono">tc_diabetes_sintetico</strong></div>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-2"><span class="text-slate-400 block">Usuário</span><strong class="font-mono">tc_readonly</strong></div>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-2"><span class="text-slate-400 block">Senha</span><strong class="font-mono">tc_senha_2026</strong></div>
+          </div>
+        </div>
+
+        <!-- Passo 3: Bloco .env Back-end -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-extrabold flex items-center justify-center">3</span>
+              <h3 class="font-bold text-slate-900">Arquivo <code class="font-mono text-sm">backend/.env</code> (NestJS)</h3>
+            </div>
+            <button type="button" onclick="copyElementText('backend-env-block')" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-saude-600 hover:bg-saude-700 text-white px-3 py-1.5 rounded-lg transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar .env
+            </button>
+          </div>
+          <pre id="backend-env-block" class="bg-slate-900 text-amber-200 text-xs rounded-xl p-4 overflow-x-auto code-scroll leading-relaxed">NODE_ENV=development
+PORT=3000
+API_PREFIX=api/v1
+CORS_ORIGIN=http://localhost:5173
+DATABASE_URL=postgresql://tc_readonly:tc_senha_2026@localhost:5432/tc_diabetes_sintetico
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=tc_diabetes_sintetico
+DB_USER=tc_readonly
+DB_PASSWORD=tc_senha_2026
+PA_DEFAULT_SYSTOLIC_LIMIT=130
+PA_DEFAULT_DIASTOLIC_LIMIT=80
+ENABLE_NOMINAL_AUDIT_LOG=true
+RLS_ENFORCE_STRICT=true</pre>
+        </div>
+
+        <!-- Passo 4: Validação SQL + Invariantes -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-teal-100 text-teal-800 text-xs font-extrabold flex items-center justify-center">4</span>
+              <h3 class="font-bold text-slate-900">Rodar Gabarito SQL (QA &amp; Back-end)</h3>
+            </div>
+            <button type="button" onclick="copyElementText('qa-sql-cmd')" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-saude-600 hover:bg-saude-700 text-white px-3 py-1.5 rounded-lg transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar
+            </button>
+          </div>
+          <pre id="qa-sql-cmd" class="bg-slate-900 text-emerald-300 text-xs rounded-xl p-4 overflow-x-auto code-scroll">docker exec -i tc_postgres_sintetico \
+  psql -U tc_readonly -d tc_diabetes_sintetico &lt; sql/03_queries_validacao.sql</pre>
+          <div class="space-y-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Invariantes Garantidos no Seed v2.0</h4>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 flex justify-between"><span>Condição resolvida</span><strong>15 (5,0%)</strong></div>
+              <div class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 flex justify-between"><span>Sobreposição DM+HAS</span><strong>240 (80,0%)</strong></div>
+              <div class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 flex justify-between"><span>HbA1c Solicitada</span><strong>195 (65,0%)</strong></div>
+              <div class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 flex justify-between"><span>HbA1c Laudo Entregue</span><strong>105 (35,0%)</strong></div>
+              <div class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 flex justify-between"><span>TFG / RAC NULL</span><strong>~70,0%</strong></div>
+              <div class="bg-rose-50 border border-rose-200 rounded-lg px-3 py-2 flex justify-between text-rose-800"><span>Datas 0026-01-01</span><strong>Exatamente 3</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ABA 3: EXPLORADOR INTERATIVO DO SCHEMA & ARMADILHAS TASCOM            -->
+    <!-- ===================================================================== -->
+    <section id="tab-schema-tascom" class="tab-panel space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-saude-700">Engenharia de Dados &amp; Produção Real</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Explorador da <code class="text-saude-700">vm_esus_diabetes_v2</code> &amp; Armadilhas TASCOM</h2>
+      </div>
+
+      <!-- 3 Alertas críticos destacados -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Alerta 1: Inversão TASCOM -->
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center gap-2 text-amber-900 font-extrabold text-sm">
+            <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0"></i>
+            <span>⚠️ Pegadinha das Colunas TASCOM</span>
+          </div>
+          <p class="text-xs text-amber-900/90 mt-2 leading-relaxed">
+            Na view real da TASCOM, as letras das práticas <strong>C</strong> e <strong>D</strong> estão invertidas nos nomes das colunas:
+          </p>
+          <div class="mt-3 space-y-2 text-xs font-mono">
+            <div class="bg-white/90 border border-amber-200 rounded-lg px-3 py-2 flex items-center justify-between">
+              <strong class="text-amber-900">c_visita (0/20 pts)</strong>
+              <span class="font-sans font-bold text-rose-700">→ Prática D (Visita ACS 12m)</span>
+            </div>
+            <div class="bg-white/90 border border-amber-200 rounded-lg px-3 py-2 flex items-center justify-between">
+              <strong class="text-amber-900">d_peso_altura (0/15 pts)</strong>
+              <span class="font-sans font-bold text-saude-800">→ Prática C (Peso/Altura 12m)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alerta 2: Sanitização -->
+        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center gap-2 text-saude-900 font-extrabold text-sm">
+            <i data-lucide="sparkles" class="w-5 h-5 text-saude-600 shrink-0"></i>
+            <span>🧹 Regras de Sanitização (Parsers)</span>
+          </div>
+          <ul class="mt-2.5 space-y-1.5 text-xs text-slate-700">
+            <li><code class="bg-white px-1.5 py-0.5 rounded border border-sky-200 font-semibold">12x8</code> / <code class="bg-white px-1.5 py-0.5 rounded border border-sky-200 font-semibold">14X9</code> → multiplicar por 10 → <strong>120/80 mmHg</strong></li>
+            <li><code class="bg-white px-1.5 py-0.5 rounded border border-sky-200 font-semibold">"7,8%"</code> / <code class="bg-white px-1.5 py-0.5 rounded border border-sky-200 font-semibold">"8.2 mg/dl"</code> → vírgula p/ ponto + regex → <strong>7.8 / 8.2</strong></li>
+            <li><code class="bg-white px-1.5 py-0.5 rounded border border-sky-200 font-semibold">"AGUARDANDO"</code> → <strong>null</strong> (contabilizado em Qualidade)</li>
+            <li><code class="bg-white px-1.5 py-0.5 rounded border border-sky-200 font-semibold">'0026-01-01'</code> → sinalizar <code class="font-semibold">anomalousDate = true</code> (ano &lt; 1900)</li>
+          </ul>
+        </div>
+
+        <!-- Alerta 3: Máscara LGPD -->
+        <div class="bg-slate-900 text-white border-2 border-slate-700 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center gap-2 text-emerald-300 font-extrabold text-sm">
+            <i data-lucide="lock" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+            <span>🔒 Máscara LGPD &amp; Segurança API</span>
+          </div>
+          <ul class="mt-2.5 space-y-1.5 text-xs text-slate-300">
+            <li><code class="bg-slate-800 text-amber-300 px-1.5 py-0.5 rounded">cpf_ficticio</code> → mascarar no Back-end para <strong class="text-white font-mono">***.***.288-**</strong></li>
+            <li><code class="bg-slate-800 text-amber-300 px-1.5 py-0.5 rounded">cns_ficticio</code> → mascarar no Back-end para <strong class="text-white font-mono">999***********288</strong></li>
+            <li>Aplicar <strong class="text-white">RlsScopeGuard</strong> (equipe/microárea) e <strong class="text-white">NominalAuditLogInterceptor</strong> sem gravar PII em log.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Mini Testador Ao Vivo de Parsers -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="flask-conical" class="w-4 h-4 text-saude-600"></i>
+            <h3 class="font-bold text-sm text-slate-900">Testador Interativo de Sanitização (Simula <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">backend/src/shared/parsing/</code>)</h3>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <button type="button" onclick="setParserSample('pa','12x8')" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-saude-100 font-mono">PA: 12x8</button>
+            <button type="button" onclick="setParserSample('pa','140/90 mmHg')" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-saude-100 font-mono">PA: 140/90 mmHg</button>
+            <button type="button" onclick="setParserSample('hba1c','7,8%')" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-saude-100 font-mono">HbA1c: 7,8%</button>
+            <button type="button" onclick="setParserSample('hba1c','8.2 mg/dl')" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-saude-100 font-mono">HbA1c: 8.2 mg/dl</button>
+            <button type="button" onclick="setParserSample('hba1c','AGUARDANDO')" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-saude-100 font-mono">HbA1c: AGUARDANDO</button>
+            <button type="button" onclick="setParserSample('date','0026-01-01')" class="px-2 py-1 rounded-md bg-rose-50 text-rose-700 hover:bg-rose-100 font-mono">Data: 0026-01-01</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+          <select id="parser-kind" onchange="runLiveParser()" class="md:col-span-3 border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold bg-slate-50">
+            <option value="pa">Parser de Pressão Arterial (pa_raw)</option>
+            <option value="hba1c">Parser de HbA1c (exam_result_hba1c_raw)</option>
+            <option value="date">Guarda de Data Anômala (dt_atendimento)</option>
+          </select>
+          <input id="parser-input" type="text" value="12x8" oninput="runLiveParser()" placeholder="Digite um valor bruto..."
+            class="md:col-span-4 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono" />
+          <div id="parser-output" class="md:col-span-5 bg-slate-900 text-emerald-300 rounded-xl px-3.5 py-2 text-xs font-mono overflow-x-auto"></div>
+        </div>
+      </div>
+
+      <!-- Filtros e tabela do Schema -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3 bg-slate-50/70">
+          <div class="flex flex-wrap gap-1.5" id="schema-filter-pills">
+            <button type="button" data-cat="ALL" class="schema-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-saude-600 text-white">Todas</button>
+            <button type="button" data-cat="LGPD" class="schema-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Identificação &amp; LGPD</button>
+            <button type="button" data-cat="TERRITORIO" class="schema-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Território / RLS</button>
+            <button type="button" data-cat="COORTE" class="schema-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Coorte &amp; Perfil</button>
+            <button type="button" data-cat="C4" class="schema-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Pontuação C4 ⚠️</button>
+            <button type="button" data-cat="EXAMES" class="schema-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Exames &amp; Sujeiras 🧹</button>
+          </div>
+          <div class="relative w-full md:w-64">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+            <input id="schema-search" type="text" oninput="renderSchemaTable()" placeholder="Filtrar coluna ou regra..."
+              class="w-full pl-9 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-saude-500" />
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-100 text-slate-600 uppercase text-[11px] tracking-wider border-b border-slate-200">
+                <th class="py-3 px-4 font-bold">Coluna</th>
+                <th class="py-3 px-4 font-bold">Tipo SQL</th>
+                <th class="py-3 px-4 font-bold">Descrição &amp; Uso</th>
+                <th class="py-3 px-4 font-bold">Exemplo Real no Seed</th>
+                <th class="py-3 px-4 font-bold">Alerta / Regra</th>
+              </tr>
+            </thead>
+            <tbody id="schema-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ABA 4: SIMULADOR BANCO -> API (JSON) -> TELA (8 INDICADORES + QUAL)   -->
+    <!-- ===================================================================== -->
+    <section id="tab-simulador" class="tab-panel space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-saude-700">Rastreabilidade Ponta a Ponta (Seed 20260414)</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Simulador: Banco SQL → Contrato API (JSON) → Card no Front-end</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Selecione qualquer um dos <strong>8 Indicadores do MVP</strong> ou <strong>Qualidade do Dado</strong> para ver os números reais do Banco Sintético v2.0 percorrendo as 3 camadas.
+        </p>
+      </div>
+
+      <!-- Seletor de indicadores -->
+      <div id="indicator-selector" class="flex flex-wrap gap-2"></div>
+
+      <!-- 3 Painéis sincronizados -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+        <!-- 1. Query SQL -->
+        <div class="xl:col-span-4 bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-sm">
+          <div class="px-4 py-3 bg-slate-950/70 border-b border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-2 text-xs font-bold text-sky-300">
+              <i data-lucide="database" class="w-4 h-4"></i>
+              <span>1. Query PostgreSQL (vm_esus_diabetes_v2)</span>
+            </div>
+            <button type="button" onclick="copyElementText('sim-sql-code')" class="text-[11px] font-semibold text-slate-300 hover:text-white inline-flex items-center gap-1 bg-slate-800 px-2 py-1 rounded-md">
+              <i data-lucide="copy" class="w-3 h-3"></i> Copiar
+            </button>
+          </div>
+          <pre id="sim-sql-code" class="p-4 text-[11px] text-sky-200 overflow-x-auto code-scroll leading-relaxed max-h-[470px]"></pre>
+        </div>
+
+        <!-- 2. Contrato TypeScript / JSON -->
+        <div class="xl:col-span-4 bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-sm">
+          <div class="px-4 py-3 bg-slate-950/70 border-b border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-2 text-xs font-bold text-emerald-300">
+              <i data-lucide="braces" class="w-4 h-4"></i>
+              <span id="sim-api-title">2. API JSON (@tc-ifpe/shared)</span>
+            </div>
+            <button type="button" onclick="copyElementText('sim-json-code')" class="text-[11px] font-semibold text-slate-300 hover:text-white inline-flex items-center gap-1 bg-slate-800 px-2 py-1 rounded-md">
+              <i data-lucide="copy" class="w-3 h-3"></i> Copiar
+            </button>
+          </div>
+          <pre id="sim-json-code" class="p-4 text-[11px] text-emerald-200 overflow-x-auto code-scroll leading-relaxed max-h-[470px]"></pre>
+        </div>
+
+        <!-- 3. Prévia visual do Card -->
+        <div class="xl:col-span-4 bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+            <div class="flex items-center gap-2 text-xs font-bold text-slate-800">
+              <i data-lucide="layout-dashboard" class="w-4 h-4 text-saude-600"></i>
+              <span>3. Prévia na Tela (React + Tailwind)</span>
+            </div>
+            <span class="text-[10px] font-semibold uppercase px-2 py-0.5 rounded bg-saude-50 text-saude-700 border border-saude-200">MVP UI</span>
+          </div>
+          <div id="sim-preview" class="p-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ABA 5: GUIA POR FUNÇÃO (O QUE CADA BOLSISTA DEVE FAZER AGORA)         -->
+    <!-- ===================================================================== -->
+    <section id="tab-guia-funcao" class="tab-panel space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-saude-700">Onboarding Acionável • Sprint 1</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Guia por Função — O Que Cada Bolsista Faz Agora</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Filtre pela sua célula multidisciplinar, marque seu progresso (salvo automaticamente no navegador) e copie os comandos iniciais.
+          </p>
+        </div>
+        <div id="role-filter-pills" class="flex flex-wrap gap-1.5">
+          <button type="button" data-role="ALL" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-saude-600 text-white">Todas (10 bolsistas)</button>
+          <button type="button" data-role="BACKEND" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Back-end</button>
+          <button type="button" data-role="FRONTEND" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Front-end / UX</button>
+          <button type="button" data-role="IA_DADOS" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">IA &amp; Dados</button>
+          <button type="button" data-role="PROCESSOS" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Processos</button>
+          <button type="button" data-role="QA" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">QA &amp; Qualidade</button>
+        </div>
+      </div>
+
+      <div id="roles-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div>
+        <strong class="text-slate-700">Tecnologia que Cuida — Laboratório Vivo</strong> • IFPE Campus Igarassu + TASCOM + FACEPE (Edital Compet Superior nº 14/2026)
+      </div>
+      <div class="flex items-center gap-3">
+        <span>Org: <code class="font-mono text-saude-700">tecnologia-que-cuida-ifpe-tascom</code></span>
+        <span>•</span>
+        <span class="text-emerald-700 font-semibold">100% Dados Sintéticos (LGPD)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // UTILITÁRIOS DE CÓPIA E NAVEGAÇÃO
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('copy-toast');
+      document.getElementById('copy-toast-text').textContent = msg || 'Copiado para a área de transferência!';
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }, 2200);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copiado com sucesso!'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Copiado com sucesso!');
+      }
+    }
+
+    function copyElementText(id) {
+      const el = document.getElementById(id);
+      if (el) copyText(el.innerText.trim());
+    }
+
+    function activateTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('tab-' + tabName);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isCurrent = btn.dataset.tab === tabName;
+        btn.classList.toggle('bg-saude-600', isCurrent);
+        btn.classList.toggle('text-white', isCurrent);
+        btn.classList.toggle('shadow-sm', isCurrent);
+        btn.classList.toggle('text-slate-300', !isCurrent);
+      });
+      window.location.hash = tabName;
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+    });
+
+    // =========================================================================
+    // ABA 1: DETALHES DOS 3 REPOSITÓRIOS E GERADOR GIT
+    // =========================================================================
+    const REPO_DETAILS = {
+      dados: {
+        name: 'tc-dados-indicadores',
+        badge: 'Repositório 1 — Banco Sintético, SQL & IA',
+        writers: ['José Jamerson Marques Teixeira (Engenharia de Dados)', 'Polyana Giselle Alves Batista (IA e Dicionário de Dados)'],
+        readers: 'Todos os 10 bolsistas (clonam para rodar o Docker local e consultar o gabarito SQL)',
+        clone: 'git clone https://github.com/tecnologia-que-cuida-ifpe-tascom/tc-dados-indicadores.git',
+        tree: [
+          'docker-compose.yml            # PostgreSQL 16 (porta 5432, role tc_readonly)',
+          'sql/01_schema.sql             # tb_esus_diabetes_bruta + VIEW vm_esus_diabetes_v2',
+          'sql/02_seed_data.sql          # Carga determinística (300 pacientes / 900 atendimentos)',
+          'sql/03_queries_validacao.sql  # Gabarito oficial dos 8 Indicadores + Qualidade',
+          'scripts/02_seed.py            # Gerador Python reproduzível (SEED=20260414)',
+          'ia/regras_score_busca_ativa.md# Fórmula determinística e scoreBreakdown (IND-08)',
+        ],
+      },
+      mvp: {
+        name: 'tc-mvp-painel',
+        badge: 'Repositório 2 — Monorepo Aplicação MVP (npm workspaces)',
+        writers: [
+          'Guilherme Matheus França da Silva (Back-end NestJS)',
+          'Thomaz Rodrigues dos Santos (Back-end NestJS)',
+          'Jefferson Felipe Andrade Cardoso da Silva (Back-end NestJS)',
+          'Samara Suzan Silva Carneiro (Front-end / UX)',
+          'Paulo Ricardo Cabral da Silva (Front-end / UX)',
+          'Ryon Xavier de Lima (Front-end / UX)',
+        ],
+        readers: 'Gestão, IA, Processos e QA (revisão, validação e testes locais)',
+        clone: 'git clone https://github.com/tecnologia-que-cuida-ifpe-tascom/tc-mvp-painel.git',
+        tree: [
+          'package.json                  # Workspaces ["backend", "frontend", "shared"] + dev:all',
+          'shared/src/contracts/         # indicadores.types.ts (fonte única Back <-> Front)',
+          'backend/src/                  # Hexagonal: domain, application, ports, adapters, parsing, security',
+          'frontend/src/features/        # painel-consolidado, busca-ativa-nominal, visao-bolso-acs',
+          '.github/CODEOWNERS            # Revisão cruzada obrigatória para /shared',
+          '.github/PULL_REQUEST_TEMPLATE.md # Checklist de PR com Trello + LGPD + Regras TASCOM',
+        ],
+      },
+      docs: {
+        name: 'tc-docs-governanca',
+        badge: 'Repositório 3 — Governança, Dicionário, QA & Processos',
+        writers: [
+          'Emerson Araújo da Silva (Processos e Valor Econômico)',
+          'Weydson Lino da Silva (QA e Validação SUS)',
+          'Samara Suzan Silva Carneiro (UX e Kit de Adoção)',
+          'Polyana Giselle Alves Batista (Dicionário de Indicadores)',
+        ],
+        readers: 'Todos os 10 bolsistas (referência oficial do projeto)',
+        clone: 'git clone https://github.com/tecnologia-que-cuida-ifpe-tascom/tc-docs-governanca.git',
+        tree: [
+          'README.md                         # EAP PT0–PT4, Matriz RACI dos 10 bolsistas e LGPD',
+          'docs/dicionario-8-indicadores.md  # Fichas técnicas oficiais dos 8 indicadores + QUAL-00',
+          'docs/guia-git-trello-equipe.md    # Manual ilustrado Git + Trello para os bolsistas',
+          'qa/protocolo-validacao-sus.md     # 2 ciclos (meta >=80% tarefas, SUS >=68) + reconciliação',
+          'processos/fluxo-as-is-to-be.md    # AS-IS vs TO-BE e cálculo de Valor Econômico',
+        ],
+      },
+    };
+
+    function selectRepo(key) {
+      const data = REPO_DETAILS[key];
+      ['dados', 'mvp', 'docs'].forEach(k => {
+        const el = document.getElementById('repo-card-' + k);
+        el.classList.toggle('border-saude-600', k === key);
+        el.classList.toggle('border-slate-200', k !== key);
+      });
+
+      document.getElementById('repo-detail-panel').innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+          <div class="space-y-3 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-saude-700">${data.badge}</span>
+            </div>
+            <h4 class="text-xl font-extrabold font-mono text-slate-900">tecnologia-que-cuida-ifpe-tascom/${data.name}</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+              <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5">
+                <div class="text-xs font-bold text-emerald-900 mb-1.5">Permissão de Escrita (Push / PR)</div>
+                <ul class="space-y-1 text-xs text-emerald-950/90">
+                  ${data.writers.map(w => `<li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>${w}</li>`).join('')}
+                </ul>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col justify-between gap-3">
+                <div>
+                  <div class="text-xs font-bold text-slate-700 mb-1">Permissão de Leitura</div>
+                  <p class="text-xs text-slate-600">${data.readers}</p>
+                </div>
+                <div class="flex items-center gap-2 bg-slate-900 text-sky-300 rounded-lg px-3 py-2 text-[11px] font-mono">
+                  <span class="truncate flex-1">${data.clone}</span>
+                  <button type="button" onclick="copyText('${data.clone}')" class="text-white bg-saude-600 hover:bg-saude-500 px-2 py-1 rounded text-[10px] font-sans font-semibold shrink-0">Copiar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lg:w-[440px] shrink-0">
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Arquivos-Chave</div>
+            <pre class="bg-slate-900 text-slate-200 text-[11px] rounded-xl p-4 overflow-x-auto code-scroll leading-relaxed">${data.tree.join('\n')}</pre>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateGitGenerator() {
+      const type = document.getElementById('git-type').value;
+      const card = (document.getElementById('git-card').value || 'S1-01').trim().replace(/\s+/g, '-');
+      const scope = document.getElementById('git-scope').value;
+      const slug = (document.getElementById('git-slug').value || 'tarefa').trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+      const branch = `${type}/${card}-${slug}`;
+      const cmd = `# 1. Sincronize a branch de integração develop
+git checkout develop
+git pull origin develop
+
+# 2. Crie sua branch vinculada ao card do Trello (${card})
+git checkout -b ${branch}
+
+# 3. Após codificar e rodar os testes locais, faça commit semântico e push
+git add .
+git commit -m "${type}(${scope}): implementa entrega do card ${card} (${slug.replace(/-/g, ' ')})"
+git push -u origin ${branch}
+
+# 4. Abra o Pull Request no GitHub apontando para a branch: develop`;
+      document.getElementById('git-flow-cmd').textContent = cmd;
+    }
+
+    // =========================================================================
+    // ABA 3: SCHEMA INTERATIVO & TESTADOR DE PARSERS
+    // =========================================================================
+    const SCHEMA_COLUMNS = [
+      { col: 'paciente_uid', type: 'TEXT (MD5)', cat: 'LGPD', desc: 'Identificador pseudonimizado estável por paciente único.', ex: 'a3f9c2...81d0', alert: 'Chave segura para rotas', tone: 'slate' },
+      { col: 'cpf_ficticio', type: 'VARCHAR(11)', cat: 'LGPD', desc: 'CPF sintético (prefixo 999 reservado; 100% fictício).', ex: '99900028835', alert: '🔒 MASCARAR LGPD (***.***.288-**)', tone: 'rose' },
+      { col: 'cns_ficticio', type: 'VARCHAR(15)', cat: 'LGPD', desc: 'Cartão Nacional de Saúde sintético (prefixo 999).', ex: '999000000000288', alert: '🔒 MASCARAR LGPD (999***********288)', tone: 'rose' },
+      { col: 'nome_completo / nome_normalizado', type: 'VARCHAR(180)', cat: 'LGPD', desc: 'Nome completo e versão maiúscula sem acentos usada na deduplicação.', ex: 'Mariana Dias Soares', alert: 'Auditar acesso nominal', tone: 'slate' },
+      { col: 'dt_nascimento / idade_anos / faixa_etaria', type: 'DATE / INT / TEXT', cat: 'COORTE', desc: 'Demografia para filtro ageGroup (18-39, 40-59, 60-79, 80+).', ex: '1958-04-12 (68 / 60-79)', alert: 'Filtro nominal ageGroup', tone: 'sky' },
+      { col: 'sexo', type: 'CHAR(1)', cat: 'COORTE', desc: 'Sexo biológico registrado no e-SUS (F / M).', ex: 'F', alert: 'Filtro nominal gender', tone: 'sky' },
+      { col: 'equipe_esf / ine_equipe', type: 'VARCHAR', cat: 'TERRITORIO', desc: 'Equipe do atendimento mais recente (3 equipes ESF).', ex: 'ESF 03 - Cruz de Rebouças', alert: '🔒 Filtro RlsScopeGuard', tone: 'indigo' },
+      { col: 'microarea / acs_responsavel', type: 'VARCHAR', cat: 'TERRITORIO', desc: 'Microárea (MA-01..MA-04) e ACS do último atendimento.', ex: 'MA-04 / ACS Thiago Barbosa', alert: 'Visão de Bolso do ACS', tone: 'indigo' },
+      { col: 'dt_ultimo_atendimento', type: 'DATE', cat: 'TERRITORIO', desc: 'Data do atendimento mais recente após deduplicação.', ex: '2026-11-28 ou 0026-01-01', alert: '🧹 3 datas anômalas 0026-01-01', tone: 'rose' },
+      { col: 'cid10 / ciap2 / diabetes_type', type: 'VARCHAR', cat: 'COORTE', desc: 'Critério de coorte: E10/E11/E14 ou T89/T90 (DM1, DM2, NAO_ESPECIFICADO).', ex: 'E11 / T90 / DM2', alert: 'Filtro diabetesType', tone: 'sky' },
+      { col: 'condicao_resolvida', type: 'BOOLEAN', cat: 'COORTE', desc: 'TRUE em 5% (15 pacientes) para testar exclusão da coorte ativa.', ex: 'FALSE (95%) / TRUE (5%)', alert: '⚠️ Filtrar FALSE nos indicadores', tone: 'amber' },
+      { col: 'has_hypertension', type: 'BOOLEAN', cat: 'COORTE', desc: 'Sobreposição Diabetes + Hipertensão (~80% da coorte).', ex: 'TRUE (240 de 300)', alert: 'Filtro hasHypertension', tone: 'sky' },
+      { col: 'risk_stratification / insulin_dependent', type: 'VARCHAR / BOOL', cat: 'COORTE', desc: 'Estratificação (BAIXO, MODERADO, ALTO) e uso de insulina.', ex: 'ALTO / TRUE', alert: 'Pesos IND-05 e IND-08', tone: 'sky' },
+      { col: 'possui_agendamento_futuro', type: 'BOOLEAN', cat: 'COORTE', desc: 'Indica se já existe retorno futuro agendado na USF.', ex: 'FALSE (+10 pts IND-08)', alert: 'Critério de Busca Ativa', tone: 'sky' },
+      { col: 'a_consulta', type: 'SMALLINT (0|20)', cat: 'C4', desc: 'Prática A: Consulta médica/enfermagem nos últimos 6 meses.', ex: '20', alert: 'Prática A (6m)', tone: 'emerald' },
+      { col: 'b_pa', type: 'SMALLINT (0|15)', cat: 'C4', desc: 'Prática B: Aferição de Pressão Arterial nos últimos 6 meses.', ex: '15', alert: 'Prática B (6m)', tone: 'emerald' },
+      { col: 'c_visita', type: 'SMALLINT (0|20)', cat: 'C4', desc: 'Visita domiciliar por ACS nos últimos 12 meses.', ex: '20', alert: '⚠️ INVERTIDA TASCOM: Prática D!', tone: 'amber' },
+      { col: 'd_peso_altura', type: 'SMALLINT (0|15)', cat: 'C4', desc: 'Registro simultâneo de Peso e Altura nos últimos 12 meses.', ex: '15', alert: '⚠️ INVERTIDA TASCOM: Prática C!', tone: 'amber' },
+      { col: 'e_hemoglobina', type: 'SMALLINT (0|15)', cat: 'C4', desc: 'Prática E: Solicitação/avaliação de HbA1c nos últimos 12 meses.', ex: '15', alert: 'Prática E (12m)', tone: 'emerald' },
+      { col: 'f_pe_diabetico', type: 'SMALLINT (0|15)', cat: 'C4', desc: 'Prática F: Avaliação dos Pés nos últimos 12 meses.', ex: '15', alert: 'Prática F (12m)', tone: 'emerald' },
+      { col: 'pontuacao_total_c4', type: 'SMALLINT (0..100)', cat: 'C4', desc: 'Soma consolidada (MAX por paciente) das 6 práticas C4.', ex: '65 (BOM)', alert: 'IND-01 Oficial C4', tone: 'emerald' },
+      { col: 'dt_solicitacao_hba1c / dt_laudo_hba1c', type: 'DATE / DATE', cat: 'EXAMES', desc: 'Dupla Taxa HbA1c: ~65% solicitada vs ~35% com laudo entregue.', ex: '2026-08-10 / 2026-09-02', alert: 'IND-03 Dupla Taxa', tone: 'sky' },
+      { col: 'exam_result_hba1c_raw', type: 'VARCHAR(40)', cat: 'EXAMES', desc: 'Texto bruto com decimais limpos, vírgulas, unidades e textos livres.', ex: '"7,8%" | "8.2 mg/dl" | "AGUARDANDO"', alert: '🧹 Parser HbA1c obrigatório', tone: 'amber' },
+      { col: 'pa_raw', type: 'VARCHAR(30)', cat: 'EXAMES', desc: 'Mistura mmHg ("120/80") com escala cmHg ("12x8") e inválidos.', ex: '"12x8" | "140/90" | "NAO AFERIDA"', alert: '🧹 Converter cmHg → mmHg', tone: 'amber' },
+      { col: 'tfg_ckd_epi / rac_valor', type: 'NUMERIC', cat: 'EXAMES', desc: 'Rastreamento renal CKD-EPI (mL/min) e RAC (mg/g).', ex: '54.2 / 82.5 (ou NULL)', alert: '⚠️ ~70% NULL (Cobertura Parcial)', tone: 'amber' },
+    ];
+
+    let activeSchemaCat = 'ALL';
+    function renderSchemaTable() {
+      const q = (document.getElementById('schema-search').value || '').toLowerCase();
+      const toneStyles = {
+        rose: 'bg-rose-50 text-rose-800 border-rose-200',
+        amber: 'bg-amber-50 text-amber-900 border-amber-300',
+        emerald: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        indigo: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+        sky: 'bg-sky-50 text-sky-800 border-sky-200',
+        slate: 'bg-slate-100 text-slate-700 border-slate-200',
+      };
+      const filtered = SCHEMA_COLUMNS.filter(item => {
+        const matchCat = activeSchemaCat === 'ALL' || item.cat === activeSchemaCat;
+        const matchQ = !q || (item.col + ' ' + item.desc + ' ' + item.alert + ' ' + item.ex).toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById('schema-tbody').innerHTML = filtered.map(item => `
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="py-3 px-4 font-mono font-bold text-slate-900 whitespace-nowrap">${item.col}</td>
+          <td class="py-3 px-4 font-mono text-slate-500 whitespace-nowrap">${item.type}</td>
+          <td class="py-3 px-4 text-slate-700">${item.desc}</td>
+          <td class="py-3 px-4 font-mono text-[11px] text-slate-600">${item.ex}</td>
+          <td class="py-3 px-4 whitespace-nowrap">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold border ${toneStyles[item.tone]}">${item.alert}</span>
+          </td>
+        </tr>
+      `).join('') || `<tr><td colspan="5" class="py-8 text-center text-slate-400">Nenhuma coluna encontrada para o filtro informado.</td></tr>`;
+    }
+
+    document.querySelectorAll('.schema-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeSchemaCat = btn.dataset.cat;
+        document.querySelectorAll('.schema-cat-btn').forEach(b => {
+          const active = b.dataset.cat === activeSchemaCat;
+          b.className = active
+            ? 'schema-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-saude-600 text-white'
+            : 'schema-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100';
+        });
+        renderSchemaTable();
+      });
+    });
+
+    function setParserSample(kind, val) {
+      document.getElementById('parser-kind').value = kind;
+      document.getElementById('parser-input').value = val;
+      runLiveParser();
+    }
+
+    function runLiveParser() {
+      const kind = document.getElementById('parser-kind').value;
+      const raw = (document.getElementById('parser-input').value || '').trim();
+      let result = {};
+
+      if (kind === 'pa') {
+        const m = raw.match(/^(\d{1,3})\s*[xX/]\s*(\d{1,3})/);
+        if (!m) {
+          result = { parseStatus: 'UNPARSEABLE', systolicMmHg: null, diastolicMmHg: null, convertedFromCmHg: false };
+        } else {
+          let pas = parseInt(m[1], 10);
+          let pad = parseInt(m[2], 10);
+          let converted = false;
+          if (pas < 30 && pad < 25) { pas *= 10; pad *= 10; converted = true; }
+          result = { parseStatus: 'VALID', systolicMmHg: pas, diastolicMmHg: pad, convertedFromCmHg: converted };
+        }
+      } else if (kind === 'hba1c') {
+        const cleaned = raw.replace(/hba1c/gi, '').replace(',', '.');
+        const m = cleaned.match(/(\d+(?:\.\d+)?)/);
+        const val = m ? parseFloat(m[1]) : null;
+        if (val !== null && val >= 3.0 && val <= 20.0) {
+          result = { parseStatus: 'VALID', valuePct: val, controlledBelow7: val < 7.0 };
+        } else {
+          result = { parseStatus: 'UNPARSEABLE', valuePct: null, flagDataQuality: true };
+        }
+      } else {
+        const m = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        const yr = m ? parseInt(m[1], 10) : NaN;
+        if (!m || yr < 1900 || yr > 2027) {
+          result = { validDate: false, anomalousDate: true, action: 'Sinalizar em QUAL-00 (anomalousDatesCount++)' };
+        } else {
+          result = { validDate: true, anomalousDate: false, normalizedIso: raw };
+        }
+      }
+      document.getElementById('parser-output').textContent = JSON.stringify(result);
+    }
+
+    // =========================================================================
+    // ABA 4: SIMULADOR BANCO -> API (JSON) -> TELA (NUMEROS REAIS DO SEED!)
+    // =========================================================================
+    let paLimitMode = '130_80';
+
+    const SIMULATOR_DATA = [
+      {
+        id: 'QUAL-00',
+        short: 'QUAL-00 • Qualidade',
+        classification: 'COMPLEMENTARY_MVP',
+        windowType: 'ROLLING_WINDOW',
+        endpoint: 'GET /api/v1/painel/resumo → dataQuality',
+        sql: `SELECT
+  (SELECT COUNT(*) FROM tb_esus_diabetes_bruta) AS raw_encounters,
+  COUNT(*)                                      AS unique_patients,
+  COUNT(*) FILTER (WHERE condicao_resolvida = FALSE) AS active_cohort,
+  COUNT(*) FILTER (WHERE condicao_resolvida = TRUE)  AS excluded_resolved,
+  COUNT(*) FILTER (WHERE dt_ultimo_atendimento < DATE '1900-01-01')
+                                                AS anomalous_dates_0026
+FROM public.vm_esus_diabetes_v2;`,
+        json: {
+          metadata: { indicatorId: 'QUAL-00', classification: 'COMPLEMENTARY_MVP', windowType: 'ROLLING_WINDOW', status: 'AVAILABLE' },
+          rawEncounterCount: 900,
+          uniquePatientsCount: 300,
+          activeCohortCount: 285,
+          excludedResolvedCount: 15,
+          anomalousDatesCount: 3,
+          paCmHgConvertedCount: 79,
+          hba1cUnparseableCount: 5,
+          tfgCompletenessPct: 28.1,
+          racCompletenessPct: 29.8,
+        },
+        renderPreview: () => `
+          <div class="space-y-4">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-teal-50 text-teal-800 border border-teal-200">COMPLEMENTAR MVP</span>
+              <span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-slate-100 text-slate-600">Janela Móvel</span>
+            </div>
+            <div>
+              <h4 class="font-extrabold text-slate-900 text-base">Qualidade do Dado &amp; Coorte</h4>
+              <p class="text-xs text-slate-500">Auditoria automática antes da leitura clínica</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                <span class="text-slate-500">Atendimentos → Únicos</span>
+                <div class="text-lg font-extrabold text-slate-900 mt-0.5">900 → 300</div>
+              </div>
+              <div class="bg-saude-50 border border-saude-200 rounded-xl p-3">
+                <span class="text-saude-700">Coorte Ativa (-15 resolv.)</span>
+                <div class="text-lg font-extrabold text-saude-900 mt-0.5">285 <span class="text-xs font-semibold">(95%)</span></div>
+              </div>
+              <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+                <span class="text-amber-800">PA cmHg convertidas</span>
+                <div class="text-lg font-extrabold text-amber-900 mt-0.5">79 <span class="text-xs font-normal">12x8→120/80</span></div>
+              </div>
+              <div class="bg-rose-50 border border-rose-200 rounded-xl p-3">
+                <span class="text-rose-700">Datas anômalas (0026)</span>
+                <div class="text-lg font-extrabold text-rose-900 mt-0.5">3 registros</div>
+              </div>
+            </div>
+          </div>`,
+      },
+      {
+        id: 'IND-01',
+        short: 'IND-01 • Global C4',
+        classification: 'OFFICIAL_C4',
+        windowType: 'CLOSED_QUADRIMESTER',
+        endpoint: 'GET /api/v1/painel/resumo → ind01GlobalC4',
+        sql: `SELECT
+  COALESCE(equipe_esf, 'TOTAL_MUNICIPIO') AS escopo,
+  COUNT(*)                                AS coorte_ativa,
+  ROUND(AVG(pontuacao_total_c4), 2)       AS media_c4,
+  CASE
+    WHEN AVG(pontuacao_total_c4) > 75 THEN 'OTIMO'
+    WHEN AVG(pontuacao_total_c4) > 50 THEN 'BOM'
+    WHEN AVG(pontuacao_total_c4) > 25 THEN 'SUFICIENTE'
+    ELSE 'REGULAR'
+  END AS classificacao_c4
+FROM public.vm_esus_diabetes_v2
+WHERE condicao_resolvida = FALSE
+GROUP BY ROLLUP (equipe_esf);`,
+        json: {
+          metadata: { indicatorId: 'IND-01', classification: 'OFFICIAL_C4', windowType: 'CLOSED_QUADRIMESTER', status: 'AVAILABLE' },
+          averageScore: 64.12,
+          classificationTier: 'BOM',
+          denominator: 285,
+          byTeam: [
+            { equipeEsf: 'ESF 01 - Centro', activePatients: 92, averageScore: 70.11, classificationTier: 'BOM' },
+            { equipeEsf: 'ESF 02 - Vila Nova', activePatients: 98, averageScore: 63.72, classificationTier: 'BOM' },
+            { equipeEsf: 'ESF 03 - Cruz de Rebouças', activePatients: 95, averageScore: 58.74, classificationTier: 'BOM' },
+          ],
+        },
+        renderPreview: () => `
+          <div class="space-y-4">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-saude-900 text-white">OFICIAL C4</span>
+              <span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-slate-100 text-slate-600">Quadrimestre Fechado</span>
+            </div>
+            <div class="flex items-end justify-between">
+              <div>
+                <h4 class="font-extrabold text-slate-900 text-base">Pontuação Global C4</h4>
+                <div class="text-3xl font-black text-saude-700 mt-1">64,12 <span class="text-sm font-semibold text-slate-400">/ 100</span></div>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-900 border border-sky-300">Faixa: BOM</span>
+            </div>
+            <div class="space-y-2.5 pt-1 text-xs">
+              ${[
+                ['ESF 01 - Centro (n=92)', 70.11, 'bg-saude-600'],
+                ['ESF 02 - Vila Nova (n=98)', 63.72, 'bg-saude-500'],
+                ['ESF 03 - Cruz de Rebouças (n=95)', 58.74, 'bg-amber-500'],
+              ].map(([name, val, color]) => `
+                <div>
+                  <div class="flex justify-between font-medium mb-1"><span>${name}</span><strong>${val} pts</strong></div>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full ${color} rounded-full" style="width:${val}%"></div></div>
+                </div>
+              `).join('')}
+            </div>
+          </div>`,
+      },
+      {
+        id: 'IND-02',
+        short: 'IND-02 • 6 Práticas C4',
+        classification: 'OFFICIAL_C4',
+        windowType: 'CLOSED_QUADRIMESTER',
+        endpoint: 'GET /api/v1/painel/resumo → ind02C4Practices',
+        sql: `-- ATENÇÃO À INVERSÃO TASCOM:
+-- Prática C (Peso/Altura) = d_peso_altura
+-- Prática D (Visita ACS)  = c_visita
+SELECT
+  ROUND(100.0 * COUNT(*) FILTER (WHERE a_consulta = 20) / COUNT(*), 1)     AS pratica_a,
+  ROUND(100.0 * COUNT(*) FILTER (WHERE b_pa = 15) / COUNT(*), 1)           AS pratica_b,
+  ROUND(100.0 * COUNT(*) FILTER (WHERE d_peso_altura = 15) / COUNT(*), 1)  AS pratica_c_col_d,
+  ROUND(100.0 * COUNT(*) FILTER (WHERE c_visita = 20) / COUNT(*), 1)       AS pratica_d_col_c,
+  ROUND(100.0 * COUNT(*) FILTER (WHERE e_hemoglobina = 15) / COUNT(*), 1)  AS pratica_e,
+  ROUND(100.0 * COUNT(*) FILTER (WHERE f_pe_diabetico = 15) / COUNT(*), 1) AS pratica_f
+FROM public.vm_esus_diabetes_v2
+WHERE condicao_resolvida = FALSE;`,
+        json: {
+          metadata: { indicatorId: 'IND-02', classification: 'OFFICIAL_C4', windowType: 'CLOSED_QUADRIMESTER', status: 'AVAILABLE' },
+          items: [
+            { practiceCode: 'A', sourceColumn: 'a_consulta', coveragePct: 70.2, hasTascomColumnInversion: false },
+            { practiceCode: 'B', sourceColumn: 'b_pa', coveragePct: 75.4, hasTascomColumnInversion: false },
+            { practiceCode: 'C', sourceColumn: 'd_peso_altura', coveragePct: 67.4, hasTascomColumnInversion: true },
+            { practiceCode: 'D', sourceColumn: 'c_visita', coveragePct: 61.8, hasTascomColumnInversion: true },
+            { practiceCode: 'E', sourceColumn: 'e_hemoglobina', coveragePct: 64.9, hasTascomColumnInversion: false },
+            { practiceCode: 'F', sourceColumn: 'f_pe_diabetico', coveragePct: 43.9, hasTascomColumnInversion: false },
+          ],
+        },
+        renderPreview: () => `
+          <div class="space-y-3">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-saude-900 text-white">OFICIAL C4</span>
+              <span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-amber-100 text-amber-900">Mapeamento C↔D corrigido</span>
+            </div>
+            <h4 class="font-extrabold text-slate-900 text-base">Desagregação das 6 Práticas C4</h4>
+            <div class="space-y-2 text-xs">
+              ${[
+                ['A • Consulta (6m)', 70.2, 'bg-saude-600', ''],
+                ['B • Pressão Arterial (6m)', 75.4, 'bg-emerald-600', ''],
+                ['C • Peso e Altura (12m)', 67.4, 'bg-saude-500', 'col: d_peso_altura'],
+                ['D • Visita ACS (12m)', 61.8, 'bg-saude-500', 'col: c_visita'],
+                ['E • HbA1c (12m)', 64.9, 'bg-saude-500', ''],
+                ['F • Pé Diabético (12m)', 43.9, 'bg-rose-500', 'Gargalo!'],
+              ].map(([lbl, pct, col, note]) => `
+                <div>
+                  <div class="flex justify-between mb-0.5">
+                    <span class="font-medium text-slate-700">${lbl} ${note ? `<span class="text-[10px] font-mono text-amber-700 bg-amber-50 px-1 rounded">${note}</span>` : ''}</span>
+                    <strong>${pct}%</strong>
+                  </div>
+                  <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full ${col} rounded-full" style="width:${pct}%"></div></div>
+                </div>
+              `).join('')}
+            </div>
+          </div>`,
+      },
+      {
+        id: 'IND-03',
+        short: 'IND-03 • Dupla Taxa HbA1c',
+        classification: 'COMPLEMENTARY_MVP',
+        windowType: 'ROLLING_WINDOW',
+        endpoint: 'GET /api/v1/painel/resumo → ind03HbA1cDualRate',
+        sql: `SELECT
+  COUNT(*)                                                         AS coorte_ativa,
+  ROUND(100.0 * COUNT(*) FILTER (WHERE dt_solicitacao_hba1c IS NOT NULL) / COUNT(*), 1) AS taxa_solicitacao,
+  ROUND(100.0 * COUNT(*) FILTER (WHERE dt_laudo_hba1c IS NOT NULL) / COUNT(*), 1)       AS taxa_laudo,
+  COUNT(*) FILTER (WHERE dt_solicitacao_hba1c IS NOT NULL AND dt_laudo_hba1c IS NULL)   AS gap_sem_laudo
+FROM public.vm_esus_diabetes_v2
+WHERE condicao_resolvida = FALSE;`,
+        json: {
+          metadata: { indicatorId: 'IND-03', classification: 'COMPLEMENTARY_MVP', windowType: 'ROLLING_WINDOW', status: 'AVAILABLE' },
+          denominator: 285,
+          requestedCount: 185,
+          requestedRatePct: 64.9,
+          reportedCount: 100,
+          reportedRatePct: 35.1,
+          pendingReportGapCount: 85,
+          validNumericResultsCount: 95,
+          controlledBelow7Count: 30,
+          controlledBelow7Pct: 31.6,
+          uncontrolledAboveOrEqual9Count: 16,
+        },
+        renderPreview: () => `
+          <div class="space-y-4">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-teal-50 text-teal-800 border border-teal-200">COMPLEMENTAR MVP</span>
+              <span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-slate-100 text-slate-600">Janela Móvel 12m</span>
+            </div>
+            <h4 class="font-extrabold text-slate-900 text-base">Dupla Taxa HbA1c &amp; Controle</h4>
+            <div class="grid grid-cols-2 gap-3 text-center">
+              <div class="rounded-xl bg-saude-50 border border-saude-200 p-3">
+                <div class="text-[11px] font-semibold text-saude-700">Taxa Solicitação</div>
+                <div class="text-2xl font-black text-saude-900">64,9%</div>
+                <div class="text-[11px] text-slate-500">185 / 285</div>
+              </div>
+              <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-3">
+                <div class="text-[11px] font-semibold text-indigo-700">Laudo Entregue</div>
+                <div class="text-2xl font-black text-indigo-900">35,1%</div>
+                <div class="text-[11px] text-slate-500">100 / 285</div>
+              </div>
+            </div>
+            <div class="rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs flex items-center justify-between">
+              <span class="font-semibold text-amber-900">Gap sem retorno de laudo:</span>
+              <strong class="text-amber-950">85 pacientes</strong>
+            </div>
+            <div class="flex items-center justify-between text-xs pt-1 border-t border-slate-100">
+              <span>Controlados (&lt; 7,0%): <strong class="text-emerald-700">31,6% (30)</strong></span>
+              <span>Descompensados (&ge; 9%): <strong class="text-rose-700">16</strong></span>
+            </div>
+          </div>`,
+      },
+      {
+        id: 'IND-04',
+        short: 'IND-04 • PA Parametrizável',
+        classification: 'COMPLEMENTARY_MVP',
+        windowType: 'ROLLING_WINDOW',
+        endpoint: 'GET /api/v1/painel/resumo?paSystolicLimit=130&paDiastolicLimit=80',
+        sql: `-- Após conversão cmHg ('12x8' -> 120/80 mmHg) no parser:
+SELECT
+  has_hypertension,
+  COUNT(*) FILTER (WHERE pas_mmhg < :sys AND pad_mmhg < :dia) AS controlados,
+  COUNT(*) FILTER (WHERE pas_mmhg IS NOT NULL)                AS pa_valida
+FROM pa_normalizada
+GROUP BY ROLLUP (has_hypertension);`,
+        json: {
+          metadata: { indicatorId: 'IND-04', classification: 'COMPLEMENTARY_MVP', windowType: 'ROLLING_WINDOW', status: 'AVAILABLE' },
+          appliedThreshold: { systolicMaxExclusive: 130, diastolicMaxExclusive: 80, label: '< 130/80 mmHg' },
+          validReadingsCount: 230,
+          controlledCount: 37,
+          controlledPct: 16.1,
+          hypertensionOverlapCount: 228,
+          hypertensionOverlapPct: 80.0,
+        },
+        renderPreview: () => {
+          const is130 = paLimitMode === '130_80';
+          const pct = is130 ? '16,1%' : '43,5%';
+          const cnt = is130 ? '37 / 230' : '100 / 230';
+          const lbl = is130 ? '< 130/80 mmHg (SBD/ADA)' : '< 140/90 mmHg (Clássico)';
+          return `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-teal-50 text-teal-800 border border-teal-200">COMPLEMENTAR MVP</span>
+              <div class="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-[11px] font-semibold">
+                <button type="button" onclick="togglePaLimit('130_80')" class="px-2 py-0.5 rounded-md ${is130 ? 'bg-saude-600 text-white' : 'text-slate-600'}">&lt; 130/80</button>
+                <button type="button" onclick="togglePaLimit('140_90')" class="px-2 py-0.5 rounded-md ${!is130 ? 'bg-saude-600 text-white' : 'text-slate-600'}">&lt; 140/90</button>
+              </div>
+            </div>
+            <div>
+              <h4 class="font-extrabold text-slate-900 text-base">Controle Pressórico Parametrizável</h4>
+              <p class="text-xs text-slate-500">Limiar ativo: <strong>${lbl}</strong></p>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span class="text-3xl font-black text-saude-700">${pct}</span>
+              <span class="text-xs text-slate-500">(${cnt} PAs válidas após conversão cmHg)</span>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs flex items-center justify-between">
+              <span class="text-slate-600">Sobreposição <strong>Diabetes + HAS</strong>:</span>
+              <span class="font-extrabold text-saude-800">228 pacientes (80,0%)</span>
+            </div>
+          </div>`;
+        },
+      },
+      {
+        id: 'IND-05',
+        short: 'IND-05 • Pé Diabético',
+        classification: 'COMPLEMENTARY_MVP',
+        windowType: 'ROLLING_WINDOW',
+        endpoint: 'GET /api/v1/painel/resumo → ind05DiabeticFoot',
+        sql: `SELECT
+  risk_stratification,
+  COUNT(*) AS total,
+  COUNT(*) FILTER (WHERE f_pe_diabetico = 15) AS avaliados,
+  ROUND(100.0 * COUNT(*) FILTER (WHERE f_pe_diabetico = 15) / COUNT(*), 1) AS cobertura_pct
+FROM public.vm_esus_diabetes_v2
+WHERE condicao_resolvida = FALSE
+GROUP BY risk_stratification;`,
+        json: {
+          metadata: { indicatorId: 'IND-05', classification: 'COMPLEMENTARY_MVP', windowType: 'ROLLING_WINDOW', status: 'AVAILABLE' },
+          denominator: 285,
+          evaluatedCount: 125,
+          coveragePct: 43.9,
+          byRiskStratification: [
+            { risk: 'ALTO', total: 91, evaluated: 42, pending: 49, coveragePct: 46.2 },
+            { risk: 'MODERADO', total: 128, evaluated: 54, pending: 74, coveragePct: 42.2 },
+            { risk: 'BAIXO', total: 66, evaluated: 29, pending: 37, coveragePct: 43.9 },
+          ],
+        },
+        renderPreview: () => `
+          <div class="space-y-3.5">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-teal-50 text-teal-800 border border-teal-200">COMPLEMENTAR MVP</span>
+              <span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-rose-50 text-rose-700 border border-rose-200">49 Alto Risco pendentes</span>
+            </div>
+            <h4 class="font-extrabold text-slate-900 text-base">Pé Diabético por Risco (43,9%)</h4>
+            <div class="space-y-2.5 text-xs">
+              ${[
+                ['Risco ALTO (42 / 91)', 46.2, 'bg-rose-500', '49 pendentes'],
+                ['Risco MODERADO (54 / 128)', 42.2, 'bg-amber-500', '74 pendentes'],
+                ['Risco BAIXO (29 / 66)', 43.9, 'bg-emerald-500', '37 pendentes'],
+              ].map(([lbl, pct, col, pend]) => `
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="font-semibold">${lbl}</span>
+                    <span class="text-slate-500">${pct}% • <strong>${pend}</strong></span>
+                  </div>
+                  <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full ${col} rounded-full" style="width:${pct}%"></div></div>
+                </div>
+              `).join('')}
+            </div>
+          </div>`,
+      },
+      {
+        id: 'IND-06',
+        short: 'IND-06 • Renal TFG/RAC',
+        classification: 'COMPLEMENTARY_MVP',
+        windowType: 'ROLLING_WINDOW',
+        endpoint: 'GET /api/v1/painel/resumo → ind06RenalScreening',
+        sql: `SELECT
+  COUNT(*) FILTER (WHERE tfg_ckd_epi IS NOT NULL) AS tfg_reg,
+  COUNT(*) FILTER (WHERE tfg_ckd_epi < 60)        AS tfg_alerta,
+  COUNT(*) FILTER (WHERE rac_valor IS NOT NULL)   AS rac_reg,
+  COUNT(*) FILTER (WHERE rac_valor >= 30)         AS rac_alerta
+FROM public.vm_esus_diabetes_v2
+WHERE condicao_resolvida = FALSE;`,
+        json: {
+          metadata: {
+            indicatorId: 'IND-06',
+            classification: 'COMPLEMENTARY_MVP',
+            windowType: 'ROLLING_WINDOW',
+            status: 'PARTIAL_COVERAGE',
+            notice: 'Cerca de 70% dos registros estão NULL na fonte APS. Não interpretar ausência como normalidade.',
+          },
+          denominator: 285,
+          tfg: { recordedCount: 80, coveragePct: 28.1, alteredBelow60Count: 22 },
+          rac: { recordedCount: 85, coveragePct: 29.8, alteredAboveOrEqual30Count: 28 },
+        },
+        renderPreview: () => `
+          <div class="space-y-3.5">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-900 border border-amber-300">COBERTURA PARCIAL (~70% NULL)</span>
+            </div>
+            <h4 class="font-extrabold text-slate-900 text-base">Rastreamento Renal (TFG / RAC)</h4>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1">
+                <div class="font-bold text-slate-700">TFG CKD-EPI</div>
+                <div class="text-xl font-black text-slate-900">28,1%</div>
+                <div class="text-slate-500">80 registrados</div>
+                <div class="text-rose-700 font-bold">22 alertas (&lt;60)</div>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1">
+                <div class="font-bold text-slate-700">RAC (mg/g)</div>
+                <div class="text-xl font-black text-slate-900">29,8%</div>
+                <div class="text-slate-500">85 registrados</div>
+                <div class="text-rose-700 font-bold">28 alertas (&ge;30)</div>
+              </div>
+            </div>
+            <p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2.5">
+              Sub-registro esperado da APS: campos <code>NULL</code> jamais contam como função renal normal.
+            </p>
+          </div>`,
+      },
+      {
+        id: 'IND-07',
+        short: 'IND-07 • Fundo de Olho',
+        classification: 'COMPLEMENTARY_MVP',
+        windowType: 'ROLLING_WINDOW',
+        endpoint: 'GET /api/v1/painel/resumo → ind07Fundoscopy',
+        sql: `-- Não há coluna estruturada na vm_esus_diabetes_v2 no MVP.
+-- REGRA CRÍTICA: nunca retornar 0% falso!
+SELECT
+  'IND-07'             AS indicador_id,
+  'SOURCE_UNAVAILABLE' AS status,
+  NULL::NUMERIC        AS coverage_pct;`,
+        json: {
+          metadata: {
+            indicatorId: 'IND-07',
+            title: 'Retinopatia Diabética (Fundo de Olho)',
+            classification: 'COMPLEMENTARY_MVP',
+            windowType: 'ROLLING_WINDOW',
+            status: 'SOURCE_UNAVAILABLE',
+          },
+          coveragePct: null,
+          reason: 'Exame realizado na Atenção Secundária sem retorno estruturado na vm_esus_diabetes_v2 no MVP.',
+          plannedIntegration: 'Integração futura via SISREG / RNDS (Fase 2).',
+        },
+        renderPreview: () => `
+          <div class="space-y-4">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-slate-200 text-slate-700">SOURCE_UNAVAILABLE</span>
+              <span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-slate-100 text-slate-500">Transparência de Dados</span>
+            </div>
+            <div class="rounded-xl bg-slate-100 border-2 border-dashed border-slate-300 p-5 text-center space-y-2">
+              <div class="w-10 h-10 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center mx-auto">
+                <i data-lucide="eye-off" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-extrabold text-slate-800 text-sm">Fundo de Olho — Fonte Indisponível no MVP</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Exame oftalmológico realizado na Atenção Secundária sem retorno estruturado na <code>vm_esus_diabetes_v2</code>.
+              </p>
+              <div class="text-[11px] font-semibold text-saude-700 pt-1">Não exibimos 0% para evitar falsa leitura gerencial.</div>
+            </div>
+          </div>`,
+      },
+      {
+        id: 'IND-08',
+        short: 'IND-08 • Busca Ativa',
+        classification: 'COMPLEMENTARY_MVP',
+        windowType: 'ROLLING_WINDOW',
+        endpoint: 'GET /api/v1/painel/pacientes?sortBy=scoreBuscaAtiva&sortOrder=desc',
+        sql: `-- Fórmula determinística explicável (ia/regras_score_busca_ativa.md)
+SELECT
+  '***.***.' || SUBSTRING(cpf_ficticio, 7, 3) || '-**' AS cpf_masked,
+  nome_completo, equipe_esf, microarea,
+  LEAST(100, pts_glicemia + pts_risco + pts_pa + pts_c4 + pts_agenda)
+    AS score_busca_ativa
+FROM pontos_busca_ativa
+ORDER BY score_busca_ativa DESC, pontuacao_total_c4 ASC
+LIMIT 15;`,
+        json: {
+          readOnlyMode: true,
+          items: [
+            {
+              cpfMasked: '***.***.288-**',
+              cnsMasked: '999***********288',
+              nomeCompleto: 'Mariana Dias Soares',
+              equipeEsf: 'ESF 03 - Cruz de Rebouças',
+              microarea: 'MA-04',
+              pontuacaoTotalC4: 50,
+              scoreBuscaAtiva: 100,
+              priorityTier: 'CRITICA',
+              scoreBreakdown: [
+                { code: 'HBA1C_DESCOMPENSADA', label: 'HbA1c >= 9,0% (9,1%)', points: 25 },
+                { code: 'RISCO_ALTO', label: 'Risco clínico ALTO', points: 20 },
+                { code: 'INSULINODEPENDENTE', label: 'Uso de insulina', points: 10 },
+                { code: 'PA_DESCONTROLADA', label: 'PA >= 140/90 (128/116)', points: 15 },
+                { code: 'DEFICIT_C4', label: 'C4 <= 50 pts (50)', points: 15 },
+                { code: 'PENDENCIA_PE_OU_VISITA', label: 'Pendência Pé/Visita ACS', points: 5 },
+                { code: 'SEM_AGENDAMENTO', label: 'Sem retorno agendado', points: 10 },
+              ],
+            },
+          ],
+        },
+        renderPreview: () => `
+          <div class="space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-rose-100 text-rose-800 border border-rose-200">PRIORIDADE CRÍTICA • 100 PTS</span>
+              <span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-slate-100 text-slate-600">Read-Only • LGPD</span>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="font-extrabold text-slate-900 text-sm">Mariana Dias Soares</div>
+                  <div class="text-[11px] font-mono text-slate-500">CPF: ***.***.288-** • ESF 03 / MA-04</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-lg font-black text-rose-600 leading-none">100</div>
+                  <div class="text-[10px] text-slate-500">C4: 50 pts</div>
+                </div>
+              </div>
+              <div class="pt-2 border-t border-slate-200">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Explicabilidade (scoreBreakdown)</div>
+                <div class="flex flex-wrap gap-1">
+                  <span class="px-2 py-0.5 rounded-md bg-rose-50 border border-rose-200 text-rose-800 text-[10px] font-semibold">HbA1c 9,1% (+25)</span>
+                  <span class="px-2 py-0.5 rounded-md bg-rose-50 border border-rose-200 text-rose-800 text-[10px] font-semibold">Risco ALTO (+20)</span>
+                  <span class="px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-900 text-[10px] font-semibold">PA 128/116 (+15)</span>
+                  <span class="px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-900 text-[10px] font-semibold">Déficit C4 (+15)</span>
+                  <span class="px-2 py-0.5 rounded-md bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">Insulina (+10)</span>
+                  <span class="px-2 py-0.5 rounded-md bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">Sem agenda (+10)</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-slate-700 text-[10px] font-semibold">Pé/ACS (+5)</span>
+                </div>
+              </div>
+            </div>
+            <div class="text-[11px] text-slate-500">Resumo coorte: <strong>50 Críticos</strong> • 133 Altos • 83 Médios • 19 Baixos</div>
+          </div>`,
+      },
+    ];
+
+    let activeSimId = 'IND-01';
+
+    function renderIndicatorSelector() {
+      const container = document.getElementById('indicator-selector');
+      container.innerHTML = SIMULATOR_DATA.map(ind => {
+        const active = ind.id === activeSimId;
+        return `<button type="button" onclick="selectIndicator('${ind.id}')"
+          class="px-3 py-2 rounded-xl text-xs font-bold transition border ${active ? 'bg-saude-600 text-white border-saude-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-saude-300 hover:bg-saude-50/50'}">
+          ${ind.short}
+        </button>`;
+      }).join('');
+    }
+
+    function selectIndicator(id) {
+      activeSimId = id;
+      const item = SIMULATOR_DATA.find(x => x.id === id) || SIMULATOR_DATA[0];
+      renderIndicatorSelector();
+      document.getElementById('sim-sql-code').textContent = item.sql;
+      document.getElementById('sim-api-title').textContent = '2. ' + item.endpoint;
+      document.getElementById('sim-json-code').textContent = JSON.stringify(item.json, null, 2);
+      document.getElementById('sim-preview').innerHTML = item.renderPreview();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function togglePaLimit(mode) {
+      paLimitMode = mode;
+      const ind4 = SIMULATOR_DATA.find(x => x.id === 'IND-04');
+      if (mode === '130_80') {
+        ind4.json.appliedThreshold = { systolicMaxExclusive: 130, diastolicMaxExclusive: 80, label: '< 130/80 mmHg' };
+        ind4.json.controlledCount = 37;
+        ind4.json.controlledPct = 16.1;
+        ind4.endpoint = 'GET /api/v1/painel/resumo?paSystolicLimit=130&paDiastolicLimit=80';
+      } else {
+        ind4.json.appliedThreshold = { systolicMaxExclusive: 140, diastolicMaxExclusive: 90, label: '< 140/90 mmHg' };
+        ind4.json.controlledCount = 100;
+        ind4.json.controlledPct = 43.5;
+        ind4.endpoint = 'GET /api/v1/painel/resumo?paSystolicLimit=140&paDiastolicLimit=90';
+      }
+      selectIndicator('IND-04');
+    }
+
+    // =========================================================================
+    // ABA 5: GUIA POR FUNÇÃO (CHECKLIST PERSISTENTE EM LOCALSTORAGE)
+    // =========================================================================
+    const ROLES_GUIDE = [
+      {
+        id: 'BACKEND',
+        title: 'Back-end (NestJS + TypeScript)',
+        badgeColor: 'bg-indigo-100 text-indigo-800 border-indigo-200',
+        members: ['Guilherme Matheus França da Silva', 'Thomaz Rodrigues dos Santos', 'Jefferson Felipe Andrade Cardoso da Silva'],
+        repos: 'Escrita: tc-mvp-painel (/backend e /shared) | Leitura: tc-dados-indicadores',
+        cmd: `cd tc-dados-indicadores && docker compose up -d
+cd ../tc-mvp-painel && git checkout develop && cp backend/.env.example backend/.env
+npm install && npm run build:shared && npm run dev:back`,
+        steps: [
+          'Subir o Banco Sintético v2.0 no Docker e testar conexão com tc_readonly',
+          'Ler shared/src/contracts/indicadores.types.ts e o mapeamento invertido c_visita ↔ d_peso_altura',
+          'Implementar parsers unit-tested em backend/src/shared/parsing/ (cmHg→mmHg, HbA1c texto, data 0026-01-01)',
+          'Implementar RlsScopeGuard, NominalAuditLogInterceptor e máscara de CPF/CNS antes do JSON',
+          'Entregar GET /api/v1/painel/resumo e /pacientes reconciliados com sql/03_queries_validacao.sql',
+        ],
+        doneCriteria: 'API respondendo os 2 endpoints tipados com @tc-ifpe/shared, cobertura de testes unitários nos parsers e 100% de reconciliação com o QA.',
+      },
+      {
+        id: 'FRONTEND',
+        title: 'Front-end / UX (React + Vite + Tailwind)',
+        badgeColor: 'bg-sky-100 text-sky-900 border-sky-200',
+        members: ['Samara Suzan Silva Carneiro', 'Paulo Ricardo Cabral da Silva', 'Ryon Xavier de Lima'],
+        repos: 'Escrita: tc-mvp-painel (/frontend e /shared) | Samara também escreve em tc-docs-governanca',
+        cmd: `cd tc-mvp-painel && git checkout develop
+cp frontend/.env.example frontend/.env
+npm install && npm run build:shared && npm run dev:front`,
+        steps: [
+          'Estudar os contratos PainelResumoResponse e PainelPacientesResponse em @tc-ifpe/shared',
+          'Construir componentes base: selo OFICIAL C4 vs COMPLEMENTAR MVP, janela e card SOURCE_UNAVAILABLE (IND-07)',
+          'Implementar Visão Consolidada (IND-01 a IND-07 + alternador de limiar PA + Qualidade QUAL-00)',
+          'Implementar Lista Nominal Read-Only com filtros (hasHypertension, ageGroup, gender, diabetesType) e drawer scoreBreakdown',
+          'Desenvolver Visão de Bolso do ACS mobile-first (360px) sem rolagem horizontal',
+        ],
+        doneCriteria: '3 visões navegáveis consumindo a API local, zero botões de edição na lista nominal e protótipo pronto para o Ciclo 1 de validação SUS.',
+      },
+      {
+        id: 'IA_DADOS',
+        title: 'Gestão Operacional, Engenharia de Dados & IA',
+        badgeColor: 'bg-emerald-100 text-emerald-900 border-emerald-200',
+        members: ['José Jamerson Marques Teixeira (Dados/Gestão)', 'Polyana Giselle Alves Batista (IA e Dicionário)'],
+        repos: 'Escrita: tc-dados-indicadores e tc-docs-governanca | Maintain: tc-mvp-painel',
+        cmd: `cd tc-dados-indicadores
+python scripts/02_seed.py --output sql/02_seed_data.sql
+docker compose up -d`,
+        steps: [
+          'Rodar ./setup-org.sh para criar os 3 repositórios, times, branches develop e proteções na Org',
+          'Validar com toda a equipe o Dicionário dos 8 Indicadores (tc-docs-governanca/docs/dicionario-8-indicadores.md)',
+          'Homologar pesos clínicos e faixas do score determinístico (ia/regras_score_busca_ativa.md) sem ML autônomo',
+          'Acompanhar PRs em /shared e auditar conformidade LGPD em todas as Sprints',
+        ],
+        doneCriteria: 'Organização GitHub publicada, Banco Sintético v2.0 operando nas 10 máquinas e Dicionário + Score IND-08 homologados.',
+      },
+      {
+        id: 'PROCESSOS',
+        title: 'Administração, Processos & Valor Econômico',
+        badgeColor: 'bg-amber-100 text-amber-900 border-amber-300',
+        members: ['Emerson Araújo da Silva'],
+        repos: 'Escrita: tc-docs-governanca (/processos) | Leitura: demais repositórios',
+        cmd: `git clone https://github.com/tecnologia-que-cuida-ifpe-tascom/tc-docs-governanca.git
+cd tc-docs-governanca && git checkout develop
+git checkout -b docs/S1-08-levantamento-as-is`,
+        steps: [
+          'Revisar processos/fluxo-as-is-to-be.md e preparar roteiro de entrevistas com a USF',
+          'Levantar baseline AS-IS: horas/mês gastas consolidando C4, HbA1c e listas de ACS',
+          'Estruturar parâmetros de custo/hora da equipe, faixas de repasse da Portaria 3.493/2024 e AIH média (ICSAP)',
+          'Alinhar com o QA a cronometragem das tarefas T1–T6 nos Ciclos 1 e 2 para medir o ganho TO-BE',
+        ],
+        doneCriteria: 'Mapa AS-IS preenchido com tempos reais de referência e planilha de Valor Econômico (Profissional, Paciente e SUS) estruturada.',
+      },
+      {
+        id: 'QA',
+        title: 'Testes, Qualidade (QA) & Validação SUS',
+        badgeColor: 'bg-rose-100 text-rose-800 border-rose-200',
+        members: ['Weydson Lino da Silva'],
+        repos: 'Escrita: tc-docs-governanca (/qa) | Leitura: tc-dados-indicadores e tc-mvp-painel',
+        cmd: `cd tc-dados-indicadores && docker compose up -d
+docker exec -i tc_postgres_sintetico psql -U tc_readonly -d tc_diabetes_sintetico < sql/03_queries_validacao.sql`,
+        steps: [
+          'Executar sql/03_queries_validacao.sql no Docker e registrar o gabarito oficial de todos os 8 indicadores',
+          'Validar os 14 itens de reconciliação REC-01 a REC-14 em qa/protocolo-validacao-sus.md (SQL vs API vs Tela)',
+          'Testar cenários de borda: 3 datas 0026-01-01, 15 resolvidos excluídos, inversão c_visita/d_peso_altura, RLS e máscaras LGPD',
+          'Conduzir Ciclos 1 e 2 de validação de usabilidade visando meta >= 80% de sucesso e Escala SUS >= 68',
+        ],
+        doneCriteria: 'Checklist REC-01..REC-14 100% aprovado, zero incidentes LGPD e relatório dos 2 ciclos de validação SUS publicado.',
+      },
+    ];
+
+    let activeRoleFilter = 'ALL';
+    const STORAGE_KEY = 'tc_ifpe_onboarding_checklist_v1';
+
+    function loadChecklistState() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+      catch { return {}; }
+    }
+
+    function copyRoleCmd(roleId) {
+      const role = ROLES_GUIDE.find(r => r.id === roleId);
+      if (role) copyText(role.cmd);
+    }
+
+    function toggleCheck(key) {
+      const state = loadChecklistState();
+      state[key] = !state[key];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderRolesGrid();
+    }
+
+    function renderRolesGrid() {
+      const state = loadChecklistState();
+      const filtered = ROLES_GUIDE.filter(r => activeRoleFilter === 'ALL' || r.id === activeRoleFilter);
+
+      document.getElementById('roles-grid').innerHTML = filtered.map(role => {
+        const doneCount = role.steps.filter((_, idx) => state[`${role.id}_${idx}`]).length;
+        const pct = Math.round((doneCount / role.steps.length) * 100);
+        return `
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
+          <div class="space-y-3.5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${role.badgeColor}">${role.title}</span>
+                <div class="mt-2 flex flex-wrap gap-1.5">
+                  ${role.members.map(m => `<span class="text-xs font-semibold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-lg">${m}</span>`).join('')}
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-sm font-extrabold text-saude-700">${pct}%</div>
+                <div class="text-[10px] text-slate-400">${doneCount}/${role.steps.length} itens</div>
+              </div>
+            </div>
+
+            <div class="text-[11px] text-slate-500 bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">
+              <strong>Acesso GitHub:</strong> ${role.repos}
+            </div>
+
+            <!-- Checklist interativo -->
+            <div class="space-y-1.5">
+              ${role.steps.map((step, idx) => {
+                const k = `${role.id}_${idx}`;
+                const checked = !!state[k];
+                return `
+                <label class="flex items-start gap-2.5 text-xs p-2 rounded-lg cursor-pointer transition ${checked ? 'bg-emerald-50/60 text-slate-500 line-through' : 'hover:bg-slate-50 text-slate-700'}">
+                  <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('${k}')" class="mt-0.5 rounded border-slate-300 text-saude-600 focus:ring-saude-500" />
+                  <span>${step}</span>
+                </label>`;
+              }).join('')}
+            </div>
+
+            <!-- Comandos iniciais -->
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Comandos Iniciais</span>
+                <button type="button" onclick="copyRoleCmd('${role.id}')" class="text-[11px] font-semibold text-saude-700 hover:text-saude-900 inline-flex items-center gap-1">
+                  <i data-lucide="copy" class="w-3 h-3"></i> Copiar
+                </button>
+              </div>
+              <pre class="bg-slate-900 text-emerald-300 text-[11px] rounded-xl p-3 overflow-x-auto code-scroll leading-relaxed">${role.cmd}</pre>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 text-xs text-slate-700">
+            <strong class="text-emerald-800">Critério de Entrega da Sprint:</strong> ${role.doneCriteria}
+          </div>
+        </article>`;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.querySelectorAll('.role-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeRoleFilter = btn.dataset.role;
+        document.querySelectorAll('.role-btn').forEach(b => {
+          const active = b.dataset.role === activeRoleFilter;
+          b.className = active
+            ? 'role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-saude-600 text-white'
+            : 'role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100';
+        });
+        renderRolesGrid();
+      });
+    });
+
+    // =========================================================================
+    // INICIALIZAÇÃO
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      selectRepo('dados');
+      updateGitGenerator();
+      renderSchemaTable();
+      runLiveParser();
+      selectIndicator('IND-01');
+      renderRolesGrid();
+
+      const hash = window.location.hash.replace('#', '');
+      if (['visao-geral', 'banco-sintetico', 'schema-tascom', 'simulador', 'guia-funcao'].includes(hash)) {
+        activateTab(hash);
+      }
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
